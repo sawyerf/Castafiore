@@ -84,7 +84,7 @@ export const defaultSettings = {
 		{ id: 'pin-playlist', enable: false },
 		{ id: 'favorited-album-star', enable: true },
 		{ id: 'recently-added', enable: true },
-		{ id: 'recent-releases', enable: true },
+		{ id: 'recent-releases', enable: false },
 		{ id: 'most-played', enable: true },
 		{ id: 'recently-played', enable: true },
 		{ id: 'random-album', enable: false },
@@ -196,7 +196,7 @@ export const homeSections = [
 	},
 	{
 		id: 'recent-releases',
-		icon: 'plus',
+		icon: 'calendar',
 		title: 'Recent Releases',
 		type: 'album',
 		isShowAll: true,

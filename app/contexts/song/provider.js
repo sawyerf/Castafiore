@@ -55,6 +55,7 @@ const convertTrack = (track) => {
 		size: track.size,
 		index: track.index,
 		mediaType: track.mediaType,
+		explicitStatus: track.explicitStatus,
 		// radio
 		type: track.type,
 		isLiveStream: track.isLiveStream,

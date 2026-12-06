@@ -69,7 +69,7 @@ const OptionsPopup = ({ ref, visible, close, options, item = null }) => {
 	const { t } = useTranslation()
 	const insets = useSafeAreaInsets()
 	const theme = useTheme()
-	const slide = React.useRef(new Animated.Value(-1000)).current
+	const slide = React.useRef(new Animated.Value(-10000)).current
 	const isAnim = React.useRef(false)
 	const config = useConfig()
 	const navigation = useNavigation()
@@ -92,6 +92,14 @@ const OptionsPopup = ({ ref, visible, close, options, item = null }) => {
 	React.useEffect(() => {
 		if (!visible) slide.setValue(-10000)
 		isAnim.current = true
+		// On iOS sometime onLayout is not called
+		const fallback = setTimeout(() => {
+			if (!isAnim.current) return
+			isAnim.current = false
+			slide.setValue(0)
+		}, 300)
+		return () => clearTimeout(fallback)
+
 	}, [visible])
 
 	const onLayout = (event) => {

@@ -39,6 +39,7 @@ import PlayerSettings from '~/screens/Settings/Player'
 import PlaylistsSettings from '~/screens/Settings/Playlists'
 import SharesSettings from '~/screens/Settings/Shares'
 import ThemeSettings from '~/screens/Settings/Theme'
+import ServerNetwork from '~/screens/Settings/ServerNetwork'
 
 import { useTheme } from '~/contexts/theme'
 
@@ -157,6 +158,7 @@ export const SettingsStack = () => {
 			<Stack.Screen name="Settings" component={Settings} />
 			<Stack.Screen name="Connect" component={Connect} />
 			<Stack.Screen name="Settings/AddServer" component={AddServer} />
+			<Stack.Screen name="Settings/ServerNetwork" component={ServerNetwork} />
 			<Stack.Screen name="Settings/Home" component={HomeSettings} />
 			<Stack.Screen name="Settings/Playlists" component={PlaylistsSettings} />
 			<Stack.Screen name="Settings/Cache" component={CacheSettings} />

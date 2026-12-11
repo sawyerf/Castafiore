@@ -3,7 +3,7 @@ import * as FileSystem from 'expo-file-system'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import { urlCover, urlStream } from '~/utils/url'
-import { isSongCached, getPathSong } from '~/utils/cache'
+import { findCachedSong, getPathSong } from '~/utils/cache'
 import MyState from '~/utils/playerState'
 import logger from '~/utils/logger'
 
@@ -110,13 +110,13 @@ const returnFail = async (partUri, urlStream, id) => {
 	return urlStream
 }
 
-const downloadSong = async (urlStream, id) => {
+const downloadSong = async (urlStream, id, streamFormat = global.streamFormat) => {
 	if (global.songsDownloading.indexOf(id) >= 0) return urlStream
-	const fileUri = getPathSong(id, global.streamFormat)
+	const fileUri = getPathSong(id, streamFormat)
 	const partUri = `${fileUri}.part`
-	global.songsDownloading.push(id)
 
-	if (await isSongCached(null, id, global.streamFormat, global.maxBitRate)) return fileUri
+	if (findCachedSong(id, streamFormat)) return fileUri
+	global.songsDownloading.push(id)
 	try {
 		const res = await FileSystem.downloadAsync(urlStream, partUri)
 		const contentType = getHeader(res?.headers, 'content-type')
@@ -134,7 +134,8 @@ const downloadSong = async (urlStream, id) => {
 			return await returnFail(partUri, urlStream, id)
 		} else {
 			await FileSystem.moveAsync({ from: partUri, to: fileUri })
-			global.listCacheSong.push(`${id}.${global.streamFormat}`)
+			global.listCacheSong.push(`${id}.${streamFormat}`)
+			global.songsDownloading = global.songsDownloading.filter(songId => songId !== id)
 			return fileUri
 		}
 	} catch (error) {
@@ -155,13 +156,20 @@ const downloadNextSong = async (queue, currentIndex) => {
 	}
 }
 
+// Cached file if any, else stream from the active address.
+// At home with a network profile, only an exact-format copy is used (stream raw rather than play a lossy cache).
+const getTrackUrl = (config, id) => {
+	const allowOther = global.netProfileActive && global.network !== 'home'
+	const cached = findCachedSong(id, global.streamFormat, allowOther)
+	if (cached) return getPathSong(id, cached.slice(id.length + 1))
+	return urlStream(config, id, global.streamFormat, global.maxBitRate)
+}
+
 const convertToTrack = async (track, config) => {
 	return {
 		...track,
 		id: track.id,
-		url: (await isSongCached(null, track.id, global.streamFormat, global.maxBitRate)) ?
-			getPathSong(track.id, global.streamFormat) :
-			urlStream(config, track.id, global.streamFormat, global.maxBitRate),
+		url: getTrackUrl(config, track.id),
 		artwork: urlCover(config, track),
 		artist: track.artist,
 		title: track.title,

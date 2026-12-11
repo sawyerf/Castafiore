@@ -7,6 +7,7 @@ import Icon from 'react-native-vector-icons/FontAwesome'
 import md5 from 'md5'
 
 import { getApi } from '~/utils/api'
+import { defaultNetProfile, normalizeUrl } from '~/utils/network'
 import { useSetConfig } from '~/contexts/config'
 import { useSettings, useSetSettings } from '~/contexts/settings'
 import { useSongDispatch } from '~/contexts/song'
@@ -31,6 +32,7 @@ const AddServer = ({ navigation }) => {
 	const theme = useTheme()
 	const [name, setName] = React.useState('')
 	const [url, setUrl] = React.useState('')
+	const [localUrl, setLocalUrl] = React.useState('')
 	const [username, setUsername] = React.useState('')
 	const [password, setPassword] = React.useState('')
 	const [error, setError] = React.useState('')
@@ -65,6 +67,11 @@ const AddServer = ({ navigation }) => {
 				if (json?.status == 'ok') {
 					setInfo(json)
 					const conf = { name, url: uri, username, query, type: json.type }
+					const local = normalizeUrl(localUrl)
+					if (local && local !== uri) {
+						conf.localUrl = local
+						conf.netProfile = defaultNetProfile
+					}
 					upConfig(conf)
 					setError('')
 					setSettings({ ...settings, servers: [...settings.servers, conf] })
@@ -128,6 +135,14 @@ const AddServer = ({ navigation }) => {
 						inputMode="url"
 						placeholderTextColor={theme.primaryText}
 						onChangeText={url => setUrl(url)}
+					/>
+					<OptionInput
+						title={t("network.Local address")}
+						placeholder={t("network.Optional")}
+						value={localUrl}
+						inputMode="url"
+						placeholderTextColor={theme.primaryText}
+						onChangeText={url => setLocalUrl(url)}
 					/>
 					<OptionInput
 						title={t("Username")}

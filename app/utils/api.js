@@ -20,6 +20,12 @@ export const getUrl = (config, path, query = '') => {
 	return `${config.url}/rest/${path}?${config.query}&f=json&${encodedQuery}`
 }
 
+// Cache key does not depend on the address in use (local / external),
+// so cached answers stay valid when switching network
+const getCacheKey = (config, path, query = '') => {
+	return getUrl({ ...config, url: config.remoteUrl || config.url }, path, query)
+}
+
 export const getApi = (config, path, query = '') => {
 	return new Promise((resolve, reject) => {
 		if (!config?.url || !config?.query) {
@@ -62,7 +68,7 @@ export const getCachedAndApi = async (config, path, query = '', setData = () => 
 	}
 
 	let json = null
-	const key = getUrl(config, path, query)
+	const key = getCacheKey(config, path, query)
 	json = await getJsonCache('api', key)
 	if (json) setData(json, 'cache')
 	json = await getApi(config, path, query, true)
@@ -78,7 +84,7 @@ export const refreshApi = (config, path, query = '') => {
 	return new Promise((resolve, reject) => {
 		getApi(config, path, query)
 			.then((json) => {
-				setJsonCache('api', getUrl(config, path, query), json)
+				setJsonCache('api', getCacheKey(config, path, query), json)
 					.then(() => resolve(json))
 			})
 			.catch((error) => {
@@ -137,7 +143,7 @@ export const useCachedAndApi = (initialState, path, query = '', setFunc = () => 
 		if (!isUpdatable(updateApi, path, query)) return
 		if (updateApi.uid === uid.current) return
 
-		const key = getUrl(config, path, query)
+		const key = getCacheKey(config, path, query)
 		getJsonCache('api', key)
 			.then((json) => {
 				if (json) setFunc(json, setData)
@@ -164,7 +170,7 @@ export const useCachedFirst = (initialState, path, query = '', setFunc = () => {
 		if (!config?.url || !config?.query) return
 		if (!isUpdatable(updateApi, path, query)) return
 
-		const key = getUrl(config, path, query)
+		const key = getCacheKey(config, path, query)
 		getJsonCache('api', key)
 			.then((json) => {
 				if (json) setFunc(json, setData)
@@ -176,7 +182,7 @@ export const useCachedFirst = (initialState, path, query = '', setFunc = () => {
 
 export const getApiCacheFirst = (config, path, query = '') => {
 	return new Promise((resolve, reject) => {
-		const key = getUrl(config, path, query)
+		const key = getCacheKey(config, path, query)
 		getJsonCache('api', key)
 			.then((json) => {
 				if (json) return resolve(json)
@@ -204,7 +210,7 @@ export const getApiCacheFirst = (config, path, query = '') => {
 
 export const getApiNetworkFirst = (config, path, query = '') => {
 	return new Promise((resolve, reject) => {
-		const key = getUrl(config, path, query)
+		const key = getCacheKey(config, path, query)
 		getApi(config, path, query)
 			.then((json) => {
 				setJsonCache('api', key, json)

@@ -191,6 +191,7 @@ export default {
 	resumeSong,
 	stopSong,
 	playSong,
+	loadSong,
 	secondToTime,
 	setPosition,
 	setVolume,

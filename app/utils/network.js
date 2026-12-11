@@ -65,6 +65,31 @@ export const getDownloadQuality = (config, settings) => {
 	return { streamFormat: effective.streamFormat, maxBitRate: effective.maxBitRate }
 }
 
+const ipToInt = (ip) => {
+	const parts = (ip || '').split('.').map(Number)
+	if (parts.length !== 4 || parts.some(p => isNaN(p) || p < 0 || p > 255)) return null
+	return ((parts[0] << 24) >>> 0) + (parts[1] << 16) + (parts[2] << 8) + parts[3]
+}
+
+const intToIp = (n) => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.')
+
+// Id of the current Wi-Fi / Ethernet network: its subnet (e.g. "wifi:192.168.1.0/255.255.255.0").
+// Works without location permission (the Wi-Fi name would need it). null for other networks.
+export const getNetworkKey = (netState) => {
+	if (!netState || !['wifi', 'ethernet'].includes(netState.type)) return null
+	const ip = ipToInt(netState.details?.ipAddress)
+	if (ip === null) return null
+	const mask = ipToInt(netState.details?.subnet) ?? ipToInt('255.255.255.0')
+	return `${netState.type}:${intToIp((ip & mask) >>> 0)}/${intToIp(mask)}`
+}
+
+// Quick guess before the probe answers: known home subnet -> home, other Wi-Fi -> away
+export const guessNetwork = (netState, homeNetworks = []) => {
+	const key = getNetworkKey(netState)
+	if (!key || !homeNetworks.length) return null
+	return homeNetworks.includes(key) ? 'home' : 'away'
+}
+
 // ping.view on an address with a timeout. Resolves { ok, json?, error? }, never rejects.
 export const pingUrl = async (baseUrl, query, timeout = PROBE_TIMEOUT) => {
 	const url = `${normalizeUrl(baseUrl)}/rest/ping.view?${query}&f=json`

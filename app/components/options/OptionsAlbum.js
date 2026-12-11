@@ -9,6 +9,7 @@ import { urlStream } from '~/utils/url'
 import { playSong, downloadSong, addToQueue } from '~/utils/player'
 import { useSong, useSongDispatch } from '~/contexts/song'
 import { useSettings } from '~/contexts/settings'
+import { getDownloadQuality } from '~/utils/network'
 import OptionsPopup from '~/components/popup/OptionsPopup'
 
 const OptionsAlbum = ({ album, isOpen, onClose }) => {
@@ -61,8 +62,9 @@ const OptionsAlbum = ({ album, isOpen, onClose }) => {
 					icon: 'cloud-download',
 					onPress: async () => {
 						refOption.current.close()
+						const quality = getDownloadQuality(config, settings)
 						for (const song of album.song) {
-							await downloadSong(urlStream(config, song.id, settings.streamFormat, settings.maxBitRate), song.id)
+							await downloadSong(urlStream(config, song.id, quality.streamFormat, quality.maxBitRate), song.id, quality.streamFormat)
 						}
 					}
 				},

@@ -206,6 +206,31 @@
     "No UPNP/DLNA devices found": "No UPNP/DLNA devices found",
     "Error scanning for devices": "Error scanning for devices",
     "Stream music to compatible devices: Chromecast, UPNP/DLNA speakers, TVs, and media receivers.": "Stream music to compatible devices: Chromecast, UPNP/DLNA speakers, TVs, and media receivers.",
-    "Chromecast": "Chromecast"
+    "Chromecast": "Chromecast",
+    "network": {
+      "Network": "Network",
+      "Home network": "Home network: local address",
+      "Away": "Outside: external address",
+      "Checking": "Checking...",
+      "No local address": "No local address",
+      "Check now": "Check now",
+      "Addresses": "Addresses",
+      "External address": "External",
+      "Local address": "Local address",
+      "Optional": "Optional",
+      "Local address Description": "Address of the same server inside your home network. When it answers, Castafiore uses it instead of the external one.",
+      "Save and test": "Save and test",
+      "Local address answers": "Local address answers",
+      "Local address does not answer": "Local address does not answer",
+      "Profiles": "Profiles",
+      "Use network profiles": "Use network profiles",
+      "Profiles Description": "Different quality and caching at home and outside. Values set to \"As in settings\" follow the Player and Cache settings.",
+      "At home": "At home",
+      "Outside": "Outside",
+      "As in settings": "As in settings",
+      "On": "On",
+      "Off": "Off",
+      "Cache Description": "Songs cached outside stay playable at home, but at home the selected format is streamed instead of a cached copy in another format."
+    }
   }
 }

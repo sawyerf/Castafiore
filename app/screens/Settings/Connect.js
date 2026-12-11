@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import Icon from 'react-native-vector-icons/FontAwesome'
 
-import { useConfig, useSetConfig } from '~/contexts/config'
+import { useConfig, useSetConfig, useNetwork } from '~/contexts/config'
 import { confirmAlert } from '~/utils/alert'
 import { getApi } from '~/utils/api'
 import { useSettings, useSetSettings, demoServers } from '~/contexts/settings'
 import { useSongDispatch } from '~/contexts/song'
 import { useTheme } from '~/contexts/theme'
+import ButtonMenu from '~/components/settings/ButtonMenu'
 import ButtonText from '~/components/settings/ButtonText'
 import Header from '~/components/Header'
 import mainStyles from '~/styles/main'
@@ -32,6 +33,7 @@ const Connect = ({ navigation }) => {
 	const [error, setError] = React.useState('')
 	const [serverOption, setServerOption] = React.useState(null)
 	const [info, setInfo] = React.useState(null)
+	const { network } = useNetwork()
 
 	const upConfig = (conf) => {
 		AsyncStorage.setItem('config', JSON.stringify(conf))
@@ -86,8 +88,18 @@ const Connect = ({ navigation }) => {
 						<Text style={settingStyles.titleContainer(theme)}>{t('settings.connect.Current server')}</Text>
 						<View style={settingStyles.optionsContainer(theme)}>
 							<TableItem title={t("Name")} value={config.name} />
-							<TableItem title={t("Url")} value={config.url} />
+							<TableItem title={t("Url")} value={config.remoteUrl || config.url} />
+							{!!config.localUrl && <TableItem title={t("network.Local address")} value={config.localUrl} />}
 							<TableItem title={t("Username")} value={config.username} isLast />
+						</View>
+						<View style={[settingStyles.optionsContainer(theme), { marginTop: 10 }]}>
+							<ButtonMenu
+								title={t('network.Network')}
+								icon={network === 'home' ? 'home' : 'globe'}
+								endText={network === 'home' ? t('network.At home') : network === 'away' ? t('network.Outside') : ''}
+								onPress={() => navigation.navigate('Settings/ServerNetwork')}
+								isLast
+							/>
 						</View>
 					</>
 				)}
@@ -112,7 +124,7 @@ const Connect = ({ navigation }) => {
 								<Text numberOfLines={1} style={[mainStyles.mediumText(theme.primaryText), { marginRight: 10, textTransform: 'uppercase', flex: 1, overflow: 'hidden' }]}>
 									{server.name?.length ? server.name : server.url}
 								</Text>
-								{(server.query === config.query && server.url === config.url && config.name === server.name) && <Icon name="check" size={size.icon.tiny} color={theme.primaryTouch} />}
+								{(server.query === config.query && server.url === (config.remoteUrl || config.url) && config.name === server.name) && <Icon name="check" size={size.icon.tiny} color={theme.primaryTouch} />}
 							</Pressable>
 						))
 					}

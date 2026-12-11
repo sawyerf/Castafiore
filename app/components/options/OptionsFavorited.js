@@ -5,6 +5,7 @@ import { useConfig } from '~/contexts/config'
 import { urlStream } from '~/utils/url'
 import { downloadSong } from '~/utils/player'
 import { useSettings } from '~/contexts/settings'
+import { getDownloadQuality } from '~/utils/network'
 import OptionsPopup from '~/components/popup/OptionsPopup'
 
 const OptionsFavorited = ({ favorited, isOpen, onClose }) => {
@@ -28,8 +29,9 @@ const OptionsFavorited = ({ favorited, isOpen, onClose }) => {
 					icon: 'cloud-download',
 					onPress: async () => {
 						refOption.current.close()
+						const quality = getDownloadQuality(config, settings)
 						for (const song of favorited) {
-							await downloadSong(urlStream(config, song.id, settings.streamFormat, settings.maxBitRate), song.id)
+							await downloadSong(urlStream(config, song.id, quality.streamFormat, quality.maxBitRate), song.id, quality.streamFormat)
 						}
 					}
 				},

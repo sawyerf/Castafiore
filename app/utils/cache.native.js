@@ -18,17 +18,29 @@ export const setJsonCache = async (_cacheName, key, json) => {
 }
 
 // Song Cache
+
+// Name of the cached file for a song: exact format first; with allowOtherFormat,
+// any other cached copy of the same song (e.g. opus downloaded away from home).
+export const findCachedSong = (songId, streamFormat, allowOtherFormat = false) => {
+	const list = global.listCacheSong || []
+	const exact = `${songId}.${streamFormat}`
+	if (list.includes(exact)) return exact
+	if (!allowOtherFormat) return null
+	return list.find(file => file.startsWith(`${songId}.`) && !file.endsWith('.part')) || null
+}
+
 export const isSongCached = async (_config, songId, streamFormat, _maxBitrate) => {
-	return global.listCacheSong?.includes(`${songId}.${streamFormat}`) ? true : false
+	return findCachedSong(songId, streamFormat, global.netProfileActive) ? true : false
 }
 
 export const getSongCachedInfo = async (_config, songId, streamFormat, _maxBitrate) => {
-	const pathSong = getPathSong(songId, streamFormat)
+	const fileName = findCachedSong(songId, streamFormat, global.netProfileActive) || `${songId}.${streamFormat}`
+	const pathSong = `${getPathDir()}${fileName}`
 
 	return await FileSystem.getInfoAsync(pathSong)
 		.then(info => {
 			return [
-				{ title: 'File', value: `${songId}.${streamFormat}` },
+				{ title: 'File', value: fileName },
 				{ title: 'Is cached', value: info.exists ? 'Yes' : 'No' },
 				{ title: 'Size', value: `${(info.size / (1024 * 1024)).toFixed(2)} MB` },
 				{ title: 'Modified', value: new Date(info.modificationTime).toLocaleString() },
@@ -38,10 +50,11 @@ export const getSongCachedInfo = async (_config, songId, streamFormat, _maxBitra
 }
 
 export const deleteSongCache = async (_config, songId, streamFormat, _maxBitrate) => {
-	const pathSong = getPathSong(songId, streamFormat)
+	const fileName = findCachedSong(songId, streamFormat, global.netProfileActive) || `${songId}.${streamFormat}`
+	const pathSong = `${getPathDir()}${fileName}`
 	return await FileSystem.deleteAsync(pathSong)
 		.then(() => {
-			global.listCacheSong = global.listCacheSong.filter(file => file !== `${songId}.${streamFormat}`)
+			global.listCacheSong = global.listCacheSong.filter(file => file !== fileName)
 		})
 		.catch(() => { })
 }

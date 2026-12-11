@@ -4,6 +4,8 @@ import md5 from 'md5'
 import { useTranslation } from 'react-i18next'
 
 import { localeLang } from '~/i18next/utils'
+import { useConfig } from '~/contexts/config'
+import { applyProfile, getActiveProfile } from '~/utils/network'
 import logger from '~/utils/logger'
 
 const SettingsContext = React.createContext()
@@ -268,7 +270,17 @@ const getSettings = async () => {
 	}
 }
 
-const updateGlobalSettings = async (settings) => {
+const updateGlobalSettings = async (rawSettings) => {
+	// Network profile (home / away) of the current server overrides quality and caching
+	const config = useConfig()
+	const profile = getActiveProfile(config, config?.network)
+	const settings = applyProfile(rawSettings, profile)
+
+	React.useEffect(() => {
+		global.netProfileActive = !!config?.netProfile?.enabled && !!config?.network
+		global.network = config?.network || null
+	}, [config?.netProfile?.enabled, config?.network])
+
 	React.useEffect(() => {
 		global.streamFormat = settings.streamFormat
 	}, [settings.streamFormat])

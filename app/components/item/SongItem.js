@@ -29,7 +29,7 @@ const Cached = ({ song }) => {
 
 	const cached = async (song) => {
 		if (!settings.showCache) return false
-		const cache = await isSongCached(config, song.id, settings.streamFormat, settings.maxBitrate)
+		const cache = await isSongCached(config, song.id, global.streamFormat, global.maxBitRate)
 		if (cache) return true
 		return false
 	}

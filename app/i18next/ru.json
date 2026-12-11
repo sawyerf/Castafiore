@@ -205,6 +205,31 @@
     "No UPNP/DLNA devices found": "Устройства UPnP/DLNA не найдены",
     "Error scanning for devices": "Ошибка поиска устройств",
     "Stream music to compatible devices: Chromecast, UPNP/DLNA speakers, TVs, and media receivers.": "Передавайте музыку на совместимые устройства: Chromecast, колонки, телевизоры и ресиверы с UPnP/DLNA.",
-    "Chromecast": "Chromecast"
+    "Chromecast": "Chromecast",
+    "network": {
+      "Network": "Сеть",
+      "Home network": "Домашняя сеть: локальный адрес",
+      "Away": "Вне дома: внешний адрес",
+      "Checking": "Проверка...",
+      "No local address": "Локальный адрес не задан",
+      "Check now": "Проверить сейчас",
+      "Addresses": "Адреса",
+      "External address": "Внешний",
+      "Local address": "Локальный адрес",
+      "Optional": "Необязательно",
+      "Local address Description": "Адрес того же сервера внутри домашней сети. Когда он отвечает, Castafiore использует его вместо внешнего.",
+      "Save and test": "Сохранить и проверить",
+      "Local address answers": "Локальный адрес отвечает",
+      "Local address does not answer": "Локальный адрес не отвечает",
+      "Profiles": "Профили",
+      "Use network profiles": "Профили по сети",
+      "Profiles Description": "Разное качество и кэширование дома и вне дома. Пункты «Как в настройках» берут значения из разделов «Плеер» и «Кэш».",
+      "At home": "Дома",
+      "Outside": "Вне дома",
+      "As in settings": "Как в настройках",
+      "On": "Вкл",
+      "Off": "Выкл",
+      "Cache Description": "Треки, закэшированные вне дома, играют и дома, но дома выбранный формат идёт потоком, а не из кэша в другом формате."
+    }
   }
 }

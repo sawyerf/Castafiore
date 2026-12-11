@@ -67,8 +67,8 @@ export const stopSong = async () => {
 	return getPlayer().stopSong()
 }
 
-export const downloadSong = async (urlStream, id) => {
-	return getPlayer().downloadSong(urlStream, id)
+export const downloadSong = async (urlStream, id, streamFormat) => {
+	return getPlayer().downloadSong(urlStream, id, streamFormat)
 }
 
 export const downloadNextSong = async (queue, currentIndex) => {
@@ -191,6 +191,7 @@ export default {
 	resumeSong,
 	stopSong,
 	playSong,
+	loadSong,
 	secondToTime,
 	setPosition,
 	setVolume,

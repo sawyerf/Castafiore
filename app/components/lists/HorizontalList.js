@@ -30,6 +30,7 @@ const HorizontalList = ({ refresh, id, enable }) => {
 	const config = useConfig()
 	const updateApi = useUpdateApi()
 	const section = React.useMemo(() => homeSections.find(s => s.id === id), [id])
+	const lbRequestRef = React.useRef(0)
 
 	React.useEffect(() => {
 		if (!enable) return
@@ -77,17 +78,28 @@ const HorizontalList = ({ refresh, id, enable }) => {
 
 		if (section.type == 'album') nquery += '&size=' + settings.sizeOfList
 		if (section.type == 'listenbrainz') {
-			if (!settings.listenBrainzUser) return setList('No ListenBrainz user set')
-			fetch(`https://api.listenbrainz.org/1/stats/user/${encodeURIComponent(settings.listenBrainzUser)}/listening-activity?range=this_week`, { mode: 'cors' })
-				.then(response => response.json())
-				.then(data => {
-					if (data.error) return (
-						setList(data.error)
-					)
-					if (!data?.payload?.listening_activity?.length) return
-					setList(data.payload.listening_activity)
+			const user = settings.listenBrainzUser?.trim()
+			const requestId = ++lbRequestRef.current
+			const setStats = (value) => {
+				// Ignore responses from an outdated request (e.g. a username typed halfway)
+				if (requestId === lbRequestRef.current) setList(value)
+			}
+
+			if (!user) return setStats('No ListenBrainz user set')
+			fetch(`https://api.listenbrainz.org/1/stats/user/${encodeURIComponent(user)}/listening-activity?range=this_week`, { mode: 'cors' })
+				.then(async response => {
+					// 204: user exists, but ListenBrainz has not calculated the stats yet
+					if (response.status === 204) return setStats('No ListenBrainz stats for this week yet')
+					const data = await response.json().catch(() => null)
+					if (data?.error) return setStats(data.error)
+					if (!response.ok || !data) return setStats(`ListenBrainz error (${response.status})`)
+					if (!data.payload?.listening_activity?.length) return setStats('No ListenBrainz stats for this week yet')
+					setStats(data.payload.listening_activity)
 				})
-				.catch(error => logger.error('ListenBrainz Stats', error))
+				.catch(error => {
+					logger.error('ListenBrainz Stats', error)
+					setStats('Unable to reach ListenBrainz')
+				})
 		} else {
 			getCachedAndApi(config, section.path, nquery, (json) => section.getInfo(json, setList))
 		}

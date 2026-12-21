@@ -8,6 +8,7 @@
     },
     "homeSection": {
       "Week Activity": "Wöchentliche Aktivität",
+      "Last queue": "Letzte Warteschlange",
       "Favorited Artist": "Favorisierter Künstler",
       "Genre": "Genre",
       "Radio": "Radio",
@@ -66,7 +67,9 @@
         "Stream format Description": "Lege das Format der zu wiedergebenden Übertragung fest.",
         "Max bitrate": "Maximale Bitrate",
         "Max bitrate Description": "Lege die maximale Bitrate in Kilobits pro Sekunde für den zu wiedergebenden Stream fest. Eine niedrigere Bitrate sort für geringere Datennutzung, kann jedoch die Wiedergabequalität beinträchtigen",
-        "Play seed first": "Seed-Lied zuerst abspielen"
+        "Play seed first": "Seed-Lied zuerst abspielen",
+        "Save last queue": "Letzte Warteschlange speichern",
+        "Save last queue Description": "Speichert automatisch die zuletzt gespielte Warteschlange. Aktiviere den Bereich „Letzte Warteschlange“ auf der Startseite, um darauf zuzugreifen."
       },
       "theme": {
         "Player Theme": "Darstellung des Players"
@@ -123,10 +126,12 @@
     "Delete": "Löschen",
     "Description": "Beschreibung",
     "Desktop": "Desktop",
+    "Disable repeat queue": "Warteschlange nicht wiederholen",
     "Disconnect": "Trennen",
     "Download": "Download",
     "Edit playlist": "Wiedergabeliste bearbeiten",
     "Edit radio": "Radio bearbeiten",
+    "Enable repeat queue": "Warteschlange wiederholen",
     "Enter radio details": "Radio-Details einfügen",
     "Explore": "Erkunden",
     "Favorited songs": "Favorisierte Songs",
@@ -150,6 +155,7 @@
     "No lyrics found": "Kein Songtext gefunden",
     "No results": "Keine Ergebnisse",
     "Not connected": "Nicht verbunden",
+    "No UPNP/DLNA devices found on the network": "Keine UPNP/DLNA-Geräte im Netzwerk gefunden",
     "Open home page": "Startseite öffnen",
     "Open in Last.fm": "In Last.fm öffnen",
     "Open in MusicBrainz": "In MusicBrainz öffnen",
@@ -162,6 +168,7 @@
     "Playlist": "Wiedergabeliste",
     "Playlists": "Wiedergabelisten",
     "Public": "Öffentlich",
+    "Queue": "Warteschlange",
     "Random Song": "Zufälliges Lied",
     "Remove from queue": "Aus Warteschlange entfernen",
     "Remove radio": "Radio entfernen",
@@ -188,6 +195,17 @@
     "min": "Min",
     "minutes": "Minuten",
     "song": "Lied",
-    "songs": "Lieder"
+    "songs": "Lieder",
+    "Scanning for devices...": "Suche nach Geräten...",
+    "Remote Devices": "Fernbedienbare Geräte",
+    "Connected Device": "Verbundenes Gerät",
+    "Connect to Chromecast device": "Mit Chromecast-Gerät verbinden",
+    "Connect to UPNP/DLNA device": "Mit UPNP/DLNA-Gerät verbinden",
+    "No Chromecast devices found or connection cancelled": "Keine Chromecast-Geräte gefunden oder Verbindung abgebrochen",
+    "Error connecting to Chromecast": "Fehler beim Verbinden mit Chromecast",
+    "No UPNP/DLNA devices found": "Keine UPNP/DLNA-Geräte gefunden",
+    "Error scanning for devices": "Fehler bei der Gerätesuche",
+    "Stream music to compatible devices: Chromecast, UPNP/DLNA speakers, TVs, and media receivers.": "Musik auf kompatible Geräte streamen: Chromecast, UPNP/DLNA-Lautsprecher, Fernseher und Mediaplayer.",
+    "Chromecast": "Chromecast"
   }
 }

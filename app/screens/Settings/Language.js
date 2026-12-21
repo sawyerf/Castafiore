@@ -12,6 +12,7 @@ import settingStyles from '~/styles/settings'
 import SelectItem from '~/components/settings/SelectItem'
 
 const languages = [
+	{ lang: 'ar', name: 'العربية', color: '#006C35', flag: '🇸🇦' },
 	{ lang: 'ca', name: 'Català', color: '#FCDD09', flag: '🇦🇩' },
 	{ lang: 'de', name: 'Deutsch', color: '#dddddd', flag: '🇩🇪' },
 	{ lang: 'en', name: 'English', color: '#dc3545', flag: '🇬🇧' },

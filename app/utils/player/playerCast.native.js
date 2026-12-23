@@ -102,9 +102,10 @@ const loadSong = async (config, queue, index) => {
 		mediaInfo: {
 			contentUrl: urlStream(config, track.id, global.streamFormat, global.maxBitRate),
 			metadata: {
+				type: 'musicTrack',
 				title: track.title,
 				artist: track.artist,
-				albumName: track.album,
+				albumTitle: track.album,
 				images: [
 					{ url: urlCover(config, track), width: 1024, height: 1024 },
 					{
@@ -117,9 +118,9 @@ const loadSong = async (config, queue, index) => {
 						width: 256,
 						height: 256
 					}
-				],
-				streamDuration: track.duration
-			}
+				]
+			},
+			...(track.duration > 0 && !track.isLiveStream ? { streamDuration: track.duration } : {}),
 		}
 	})
 }
